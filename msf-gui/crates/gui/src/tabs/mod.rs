@@ -14,11 +14,15 @@ pub mod targets;
 
 use msf_core::engine::EngineHandle;
 use msf_core::state::AppState;
+use std::cell::Cell;
 
 /// What a tab may read and do: render from `state`, act through `engine`.
 pub struct TabCtx<'a> {
     pub state: &'a AppState,
     pub engine: &'a EngineHandle,
+    /// A tab sets this to jump the window to another tab next frame (e.g. "Load" in
+    /// Recon/Targets switching to Modules, where the loaded module becomes visible).
+    pub switch_to: &'a Cell<Option<Tab>>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]

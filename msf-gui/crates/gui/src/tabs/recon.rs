@@ -4,7 +4,7 @@
 //! The engine runs at most one scan and pushes its progress as events, so this tab has no
 //! timers or polling: it only renders `AppState` and sends commands.
 
-use super::TabCtx;
+use super::{Tab, TabCtx};
 use crate::theme;
 use egui::{Button, Color32, ComboBox, RichText, ScrollArea, Spinner, TextEdit, Ui};
 use msf_core::engine::{CTX_SUGGEST, DEFAULT_PORTS, validate_ports, validate_target};
@@ -174,6 +174,7 @@ pub fn suggestions_ui(ui: &mut Ui, cx: &TabCtx<'_>, wait: &SuggestWait) {
                                     kind,
                                     name: m.name.clone(),
                                 });
+                                cx.switch_to.set(Some(Tab::Modules));
                             }
                         });
                     }

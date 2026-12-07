@@ -5,6 +5,7 @@ use crate::login::LoginState;
 use crate::tabs::{Tab, TabCtx, TabsUi};
 use crate::theme;
 use egui::{Frame, RichText, ScrollArea, Ui};
+use std::cell::Cell;
 use msf_core::engine::EngineHandle;
 use msf_core::protocol::{Command, Event, UserError};
 use msf_core::reducer::reduce;
@@ -133,11 +134,16 @@ impl App {
         if self.state.is_connected() {
             self.log_panel(ui);
             egui::CentralPanel::default().show(ui, |ui| {
+                let switch_to = Cell::new(None);
                 let mut cx = TabCtx {
                     state: &self.state,
                     engine: &self.engine,
+                    switch_to: &switch_to,
                 };
                 self.tabs.show(self.tab, ui, &mut cx);
+                if let Some(t) = switch_to.get() {
+                    self.tab = t;
+                }
             });
         } else {
             egui::CentralPanel::default()

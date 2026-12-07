@@ -12,6 +12,7 @@ use msf_gui::config::{Config, Settings};
 use msf_gui::tabs::TabCtx;
 use msf_gui::tabs::listener::{self, ListenerUi};
 use msf_gui::tabs::payload::{self, PayloadUi};
+use std::cell::Cell;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 use tokio::runtime::Handle;
@@ -36,9 +37,11 @@ fn make_app(ctx: &egui::Context, port: u16) -> App {
 /// Pumps engine events into `app.state`, then draws one tab of the test's own UI state.
 fn draw(ctx: &egui::Context, app: &mut App, mut tab: impl FnMut(&mut egui::Ui, &mut TabCtx<'_>)) {
     app.pump();
+    let switch_to = Cell::new(None);
     let mut cx = TabCtx {
         state: &app.state,
         engine: app.engine(),
+        switch_to: &switch_to,
     };
     let out = ctx.run_ui(RawInput::default(), |ui| tab(ui, &mut cx));
     out.drop_without_applying_deltas();
