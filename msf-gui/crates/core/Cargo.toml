@@ -1,0 +1,25 @@
+[package]
+name = "msf-core"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+if-addrs = "0.15.0"
+msf-rpc = { path = "../msf-rpc" }
+quick-xml = "0.42.0"
+secrecy = "0.10.3"
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "sync", "time", "macros"] }
+tokio-util = "0.7"
+
+[dev-dependencies]
+async-trait = "0.1.92"
+mock-msfrpcd = { path = "../../test-crates/mock-msfrpcd" }
+msf-rpc = { path = "../msf-rpc", features = ["testing"] }
+rmpv = "1.3.1"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "sync", "time", "macros", "test-util", "net"] }
+
+[lints]
+workspace = true
